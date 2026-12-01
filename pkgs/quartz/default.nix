@@ -6,18 +6,18 @@
 }:
 buildNpmPackage rec {
   pname = "quartz";
-  version = "5.3.1";
+  version = "5.4.2";
 
   src = fetchFromGitHub {
     owner = "jackyzha0";
     repo = "quartz";
     rev = "v${version}";
-    hash = "sha256-pJjLt2tJEgxNT/0vozMifLV3Fom9IGM4VhfziBVwL8U=";
+    hash = "sha256-8RlcGs8ORzTG4QitpXp/PRaMe8iRxYqqELyAm3cmmcI=";
   };
 
   nodejs = nodejs_22;
 
-  npmDepsHash = "sha256-GXsxeJrltUNWlLtvgrrLm2XkBtVc/uPGBGeEkqTMqqc=";
+  npmDepsHash = "sha256-vjynLING3HQUDAxTbgFO4lbdhCjnXUrAixPKLkroqso=";
 
   dontBuild = true;
 
