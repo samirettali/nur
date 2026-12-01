@@ -6,7 +6,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sol";
-  version = "2.1.364";
+  version = "2.1.365";
 
   src =
     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
@@ -36,11 +36,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sources = {
       "aarch64-darwin" = fetchurl {
         url = "https://github.com/ospfranco/sol/releases/download/${finalAttrs.version}/${finalAttrs.version}.zip";
-        hash = "sha256-AV8rrpSWite1zoN+5GRVBfctq+yDZVkY1Y7ociwFH/8=";
+        hash = "sha256-QDIlv0kii6F7unj3NptUL9kbYOwzi+Ckv54HWeA9/1o=";
       };
       "x86_64-darwin" = fetchurl {
         url = "https://github.com/ospfranco/sol/releases/download/${finalAttrs.version}/${finalAttrs.version}.zip";
-        hash = "sha256-AV8rrpSWite1zoN+5GRVBfctq+yDZVkY1Y7ociwFH/8=";
+        hash = "sha256-QDIlv0kii6F7unj3NptUL9kbYOwzi+Ckv54HWeA9/1o=";
       };
     };
 
