@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  git,
 }:
 buildGoModule rec {
   pname = "lathe";
@@ -15,6 +16,9 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-3QV/ocKpCu2cmefLBCf4ZAAgFbN3500To5qpMinm+uM=";
+
+  # The tests of `lathe start` run git init.
+  nativeCheckInputs = [git];
 
   ldflags = [
     "-s"
