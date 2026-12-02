@@ -5,16 +5,23 @@
 }:
 buildGoModule rec {
   pname = "go-qo";
-  version = "0.5.1";
+  version = "0.5.3";
 
   src = fetchFromGitHub {
     owner = "kiki-ki";
     repo = "go-qo";
     rev = "v${version}";
-    hash = "sha256-IQaMpeP9DkNV+sXiD2EkakJwc47tOgAkoEaXF2/ysh8=";
+    hash = "sha256-kIKfX9fanSpBbFW8Aa+eeXXSQjOBZNbEmZYCE3gScw0=";
   };
 
-  vendorHash = "sha256-iyCQv5f2MuTA/6nMAgwhetYt3Pef9umCMzNJ1r9puFI=";
+  # Upstream pins the go directive to the newest patch release, which nixpkgs
+  # often has not packaged yet. A patch release adds no language features, so
+  # the minor version is enough to build it.
+  postPatch = ''
+    sed -i -E 's/^go ([0-9]+\.[0-9]+)\.[0-9]+$/go \1/' go.mod
+  '';
+
+  vendorHash = "sha256-E/cKAUchbzt1XcZ5jNZRCgSwqPcvSNi+SZEAFJZnkrE=";
 
   passthru.updateScript = ./update.sh;
 
