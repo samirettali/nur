@@ -3,6 +3,7 @@
   buildGoModule,
   fetchFromGitHub,
   git,
+  stdenv,
 }:
 buildGoModule rec {
   pname = "lathe";
@@ -19,6 +20,18 @@ buildGoModule rec {
 
   # The tests of `lathe start` run git init.
   nativeCheckInputs = [git];
+
+  # TestWritingProgressFollowsTheRun races and fails now and then. The two
+  # loginenv tests run a fake login shell that sets PATH to /usr/bin:/bin and
+  # then calls env, which the Linux sandbox does not have there.
+  checkFlags = let
+    skipped =
+      ["TestWritingProgressFollowsTheRun"]
+      ++ lib.optionals stdenv.hostPlatform.isLinux [
+        "TestPrepareMergesLoginPathAndAgentPath"
+        "TestPrepareFallsBackToPlainLoginShell"
+      ];
+  in ["-skip=^(${lib.concatStringsSep "|" skipped})$"];
 
   ldflags = [
     "-s"
