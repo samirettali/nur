@@ -38,7 +38,7 @@ jobs:
           token: ${{ secrets.PR_AUTOMATION_TOKEN || github.token }}
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
 
       - name: Configure git
         run: |
@@ -217,7 +217,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
 
       - name: Build each bump
         env:
