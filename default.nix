@@ -5,7 +5,10 @@
 # Having pkgs default to <nixpkgs> is fine though, and it lets you use short
 # commands such as:
 #     nix-build -A mypackage
-{pkgs ? import <nixpkgs> {}}: {
+{pkgs ? import <nixpkgs> {}}: let
+  # Every Go package builds with Go 1.27 rather than the nixpkgs default.
+  buildGoModule = pkgs.buildGoModule.override {go = pkgs.go_1_27;};
+in {
   # The `lib`, `modules`, and `overlays` names are special
   lib = import ./lib {inherit pkgs;}; # functions
   modules = import ./modules; # NixOS modules
@@ -24,18 +27,18 @@
   widevine-cdm = pkgs.callPackage ./pkgs/widevine-cdm {};
   chrome-extensions = pkgs.callPackage ./pkgs/chrome-extensions {};
   zesh = pkgs.callPackage ./pkgs/zesh {};
-  git-sync = pkgs.callPackage ./pkgs/git-sync {};
-  git-who = pkgs.callPackage ./pkgs/git-who {};
+  git-sync = pkgs.callPackage ./pkgs/git-sync {inherit buildGoModule;};
+  git-who = pkgs.callPackage ./pkgs/git-who {inherit buildGoModule;};
   tredis = pkgs.callPackage ./pkgs/tredis {};
-  go-qo = pkgs.callPackage ./pkgs/go-qo {};
+  go-qo = pkgs.callPackage ./pkgs/go-qo {inherit buildGoModule;};
   hunk = pkgs.callPackage ./pkgs/hunk {};
-  spotctl = pkgs.callPackage ./pkgs/spotctl {};
-  fluxctl = pkgs.callPackage ./pkgs/fluxctl {};
-  linkctl = pkgs.callPackage ./pkgs/linkctl {};
-  finctl = pkgs.callPackage ./pkgs/finctl {};
+  spotctl = pkgs.callPackage ./pkgs/spotctl {inherit buildGoModule;};
+  fluxctl = pkgs.callPackage ./pkgs/fluxctl {inherit buildGoModule;};
+  linkctl = pkgs.callPackage ./pkgs/linkctl {inherit buildGoModule;};
+  finctl = pkgs.callPackage ./pkgs/finctl {inherit buildGoModule;};
   sottomano = pkgs.callPackage ./pkgs/sottomano {};
   sottovoce = pkgs.callPackage ./pkgs/sottovoce {};
-  mole = pkgs.callPackage ./pkgs/mole {};
+  mole = pkgs.callPackage ./pkgs/mole {inherit buildGoModule;};
   rift = pkgs.callPackage ./pkgs/rift {};
   ghostty = pkgs.callPackage ./pkgs/ghostty {};
   quartz = pkgs.callPackage ./pkgs/quartz {};
@@ -45,6 +48,6 @@
   tailscale-gui = pkgs.callPackage ./pkgs/tailscale-gui {};
   sol = pkgs.callPackage ./pkgs/sol {};
   eqmac = pkgs.callPackage ./pkgs/eqmac {};
-  lathe = pkgs.callPackage ./pkgs/lathe {};
+  lathe = pkgs.callPackage ./pkgs/lathe {inherit buildGoModule;};
   herdr = pkgs.callPackage ./pkgs/herdr {};
 }

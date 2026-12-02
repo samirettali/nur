@@ -2,9 +2,8 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  go_1_26,
 }:
-(buildGoModule.override {go = go_1_26;}) rec {
+buildGoModule rec {
   pname = "go-qo";
   version = "0.5.1";
 
