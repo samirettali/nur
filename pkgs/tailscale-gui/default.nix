@@ -8,11 +8,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tailscale-gui";
-  version = "1.106.3";
+  version = "1.106.4";
 
   src = fetchurl {
     url = "https://pkgs.tailscale.com/stable/Tailscale-${finalAttrs.version}-macos.pkg";
-    hash = "sha256-aydT6UadqGdOUVlKXi0gXMMXADfVe1AajfvyUPDGVBg=";
+    hash = "sha256-Doq27ioArDJj47j9SqTjf6wt2g6/SYm2nj2vLhZRjBI=";
   };
 
   strictDeps = true;
