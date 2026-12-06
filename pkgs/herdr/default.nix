@@ -16,14 +16,14 @@ let
   # Tracks master rather than the release tag: the multi-machine work landed in
   # 0.9.0 and its fixes keep arriving on master, so the release lags what is
   # usable. update.sh follows master's HEAD.
-  version = "0.9.5-unstable-2026-12-05-3e31b84";
-  rev = "3e31b84e2a057b574f0a5fa95f36c33d65941123";
+  version = "0.9.5-unstable-2026-12-05-fc0f99a";
+  rev = "fc0f99a5c54e40e60270c4f91c20ebaef03bb924";
 
   src = fetchFromGitHub {
     owner = "herdrdev";
     repo = "herdr";
     inherit rev;
-    hash = "sha256-uPvhwnorqMdODp3JNPNLRiZJHSk9kyWqzO2IU1k4zNg=";
+    hash = "sha256-dr4HB98TW5aa687eXU54VY8L8DhXFQRMNlbAT5WOoP0=";
   };
 
   zigDeps = callPackage "${src}/vendor/libghostty-vt/build.zig.zon.nix" {
