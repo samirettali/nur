@@ -5,16 +5,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "rift";
-  version = "0.8.9";
+  version = "0.8.10";
 
   src = fetchFromGitHub {
     owner = "acsandmann";
     repo = "rift";
     rev = "v${version}";
-    hash = "sha256-28ZezZ9HHHwtBlJ7+rtGJNjLoeR5zTxceRsk1SI1dZA=";
+    hash = "sha256-XX91SnSQYka3xTUmlebnW3SBKncXyj1g4TVcA5ZnIkY=";
   };
 
-  cargoHash = "sha256-qiXyN4wdSnZspp9dZxdOqtMKRRTZY5TfGygn134JMRI=";
+  cargoHash = "sha256-A8pkc8CWsG4hFIrlCqq/NA+2PB/0a/dsKF9zhRASgBA=";
 
   passthru.updateScript = ./update.sh;
 
