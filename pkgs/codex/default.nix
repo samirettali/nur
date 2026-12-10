@@ -12,7 +12,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "codex";
-  version = "0.175.0";
+  version = "0.176.0";
 
   platform =
     finalAttrs.passthru.platformMap.${stdenvNoCC.hostPlatform.system}
@@ -67,38 +67,38 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sources = {
       "aarch64-darwin" = fetchurl {
         url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-aarch64-apple-darwin.tar.gz";
-        hash = "sha256-JWVw+OIHjoYL8osD7dD0SU8wQjp6yH39bE6hJjsmPD0=";
+        hash = "sha256-hDq556fWvqMadmXT41qJnRoIAZsNwizHbbr/CNSfJFM=";
       };
       "aarch64-linux" = fetchurl {
         url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-aarch64-unknown-linux-musl.tar.gz";
-        hash = "sha256-wKIwmK4jXLQzbgT+hqGdwP/IG8vMB/fBzF453IjhG60=";
+        hash = "sha256-SslqUmwjNfT/GgGur0NtoKupDWHzHVhRsnnX8ThZplA=";
       };
       "x86_64-darwin" = fetchurl {
         url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-x86_64-apple-darwin.tar.gz";
-        hash = "sha256-NWdCCcRysE+0WMpNAvRmUrKd4l1TfNfuo88huAMeM1Y=";
+        hash = "sha256-0+hFbk1qXzuN3kisC+99rlhUJ1Hmb/5kLhQcQB/tcG4=";
       };
       "x86_64-linux" = fetchurl {
         url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-x86_64-unknown-linux-musl.tar.gz";
-        hash = "sha256-ntIRC08KJ5L6p+5aa+wsVsFCBEcK/73vDwPEwYQpnEI=";
+        hash = "sha256-GwYxDNPxWvzWJ0t6LbCgmqv5iC8XxmP01mWo6oXJrHc=";
       };
     };
 
     codeModeHostSources = {
       "aarch64-darwin" = fetchurl {
         url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-code-mode-host-aarch64-apple-darwin.tar.gz";
-        hash = "sha256-HStROnHPp3FWhP05Aslz6wmNcIjEIGgUnFTwF9quVFM=";
+        hash = "sha256-VqRz+RW5fGqUhvCXdczJCn9cgMlDA+vPtuLGv2fDAgE=";
       };
       "aarch64-linux" = fetchurl {
         url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-code-mode-host-aarch64-unknown-linux-musl.tar.gz";
-        hash = "sha256-BPFgx/4AZ4y9MH3uIofTC/0EMnol+2vpRZZsS/oJFhE=";
+        hash = "sha256-gnCqeMbvjKE/GMWKYqG16mmxeDKBSvu4Qk3Sx5jufn8=";
       };
       "x86_64-darwin" = fetchurl {
         url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-code-mode-host-x86_64-apple-darwin.tar.gz";
-        hash = "sha256-Ae3SD7WUEXtUgnOpD+G9JOG54ErkIjiQ66EQqz/UD3Q=";
+        hash = "sha256-cHv/9y/eteZEb6EzXyDYNT7NhEPMDC5PXHoswF/8cOc=";
       };
       "x86_64-linux" = fetchurl {
         url = "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-code-mode-host-x86_64-unknown-linux-musl.tar.gz";
-        hash = "sha256-vno1DbCr3nL+ipRfiTmFK170OQ3D4SvgqqcEPyO/K8o=";
+        hash = "sha256-RvPPLqFADR9jJM5n2y+jbbGLVOOywAHLNt+7J7gHD9A=";
       };
     };
 
