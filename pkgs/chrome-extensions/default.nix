@@ -20,7 +20,7 @@ in
     pname = "chrome-extensions";
     # Ten extensions, ten upstream versions: the date of the last refresh is
     # the only version this set as a whole can have. update.sh moves it.
-    version = "2026-12-10";
+    version = "2026-12-11";
 
     dontUnpack = true;
 
