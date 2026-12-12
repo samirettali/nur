@@ -5,16 +5,16 @@
 }:
 buildGoModule rec {
   pname = "mole";
-  version = "1.76.0";
+  version = "1.77.0";
 
   src = fetchFromGitHub {
     owner = "tw93";
     repo = "mole";
     rev = "V${version}";
-    hash = "sha256-OPfg36qdpInyiFhu73r6furdk24M0hkWIbpuZLKBJdE=";
+    hash = "sha256-aTONxbKVSYCUk75lhWvmLhEXvCnCEtbw6ExGZRb5aY4=";
   };
 
-  vendorHash = "sha256-9deSDNqbJSBODZhYtsJJZi/yWCHSuZAb7J/FFEI4Abg=";
+  vendorHash = "sha256-BeR9C1aK1TkuvTeX5oyCCLrfmxzp0sTi0ncwlah/4RU=";
 
   # Tests interact with macOS Trash which is unavailable in the Nix sandbox
   doCheck = false;
