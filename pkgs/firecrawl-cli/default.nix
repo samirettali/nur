@@ -10,7 +10,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "firecrawl-cli";
-  version = "1.30.0";
+  version = "1.31.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "firecrawl";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WIICx/oyhRD76kI6uUiSIwpVs1YH6HBPMGWuVcxVr54=";
+    hash = "sha256-LMSHV2DYzJ2YWAsl/DVLJi9WDzjU1NtqmEbgWBEjzT0=";
   };
 
   patches = [
@@ -34,7 +34,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-kVAdTfkVOCkGTLU+ssclV4RilvbDjc4XK8kI5BRJ/aI=";
+    hash = "sha256-gnKxtiJw8F/zZ5vq6Oju9ZjaNiiPGT9q77FkI4EgpL0=";
   };
 
   nativeBuildInputs = [
