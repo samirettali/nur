@@ -5,7 +5,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "claude-code";
-  version = "2.1.348";
+  version = "2.1.351";
 
   src =
     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
@@ -48,19 +48,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sources = {
       "aarch64-darwin" = fetchurl {
         url = "https://github.com/anthropics/claude-code/releases/download/v${finalAttrs.version}/claude-darwin-arm64.tar.gz";
-        hash = "sha256-WWARAKDb7eeQORzdYFNmmZ3sbiXGbuxgIXs1EsHZC/g=";
+        hash = "sha256-oOWd57aWzpqcCZySpFqun3ukl/4/+oOr2NGGptClsBw=";
       };
       "aarch64-linux" = fetchurl {
         url = "https://github.com/anthropics/claude-code/releases/download/v${finalAttrs.version}/claude-linux-arm64.tar.gz";
-        hash = "sha256-vlY7zJE0MdUfHBDU/6TmVxUzKdU5KrStRHtsOyo7yNY=";
+        hash = "sha256-PUuQAOHLjFIY+NlzfY6w3lY+OcZb5+C1LqQprbB1AJQ=";
       };
       "x86_64-darwin" = fetchurl {
         url = "https://github.com/anthropics/claude-code/releases/download/v${finalAttrs.version}/claude-darwin-x64.tar.gz";
-        hash = "sha256-xQInPRxWRzxFof/WUQWBv+hyj/kc3gI1Cu5lyJRZR+Q=";
+        hash = "sha256-NeRI/SiM2Mjozi5hEmDQzUD1nY7ttkURM08RJGeLcjQ=";
       };
       "x86_64-linux" = fetchurl {
         url = "https://github.com/anthropics/claude-code/releases/download/v${finalAttrs.version}/claude-linux-x64.tar.gz";
-        hash = "sha256-y61P2aLWV+iviZgxpyWfriQBaqiMPIzND2cFnB/PtC0=";
+        hash = "sha256-1dMn1yY6gbj7+PmdcslHmvC+wsOPfO/354+ZfcCBNsw=";
       };
     };
 
