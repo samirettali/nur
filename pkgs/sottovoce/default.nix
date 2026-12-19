@@ -5,11 +5,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sottovoce";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchurl {
     url = "https://github.com/samirettali/sottovoce/releases/download/v${finalAttrs.version}/Sottovoce-${finalAttrs.version}.dmg";
-    hash = "sha256-+95+0wVBwO6Y6qy7TK0PGxx/4wXA8o9OrLLjzQ1iXS4=";
+    hash = "sha256-kK9T3aRXfYGBzDDpUU87vQrzeXQo9ZyZ5Tl5ktHl/9Q=";
   };
 
   strictDeps = true;
