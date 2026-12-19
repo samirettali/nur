@@ -10,7 +10,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "firecrawl-cli";
-  version = "1.31.0";
+  version = "1.32.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "firecrawl";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LMSHV2DYzJ2YWAsl/DVLJi9WDzjU1NtqmEbgWBEjzT0=";
+    hash = "sha256-3LNeARrS6DRc+OodNWGiXOqi5qzO6MZfiT/hyuBgcdw=";
   };
 
   patches = [
