@@ -1,0 +1,30 @@
+--- a/packages/coding-agent/src/core/extensions/loader.ts
++++ b/packages/coding-agent/src/core/extensions/loader.ts
+@@ -110,8 +110,27 @@
+ 		"ai/dist/providers/all.js",
+ 		"@earendil-works/pi-ai/providers/all",
+ 	);
++	// The root alias above is a prefix match, so pi-ai's other subpaths, which
++	// pi itself imports (utils/model-operations, providers/openrouter, ...),
++	// would resolve inside the extension view file. Point each one at pi-ai.
++	const piAiDist = path.dirname(piAiModelsEntry);
++	const piAiSubpaths = Object.fromEntries(
++		[
++			"api",
++			"providers",
++			"utils",
++			"session-resources",
++			"bedrock-provider",
++			"bun-oauth",
++			"lazy-bedrock-provider",
++			"lazy-oauth",
++		].flatMap((subpath) =>
++			["@earendil-works", "@mariozechner"].map((scope) => [`${scope}/pi-ai/${subpath}`, path.join(piAiDist, subpath)]),
++		),
++	);
+ 
+ 	_aliases = {
++		...piAiSubpaths,
+ 		"@earendil-works/pi-coding-agent": piCodingAgentEntry,
+ 		"@earendil-works/pi-agent-core": piAgentCoreEntry,
+ 		"@earendil-works/pi-tui": piTuiEntry,

@@ -32,6 +32,11 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-mepjgQI8Z5LwgTKuGS8Btsf3+JdKR8Vwzl9yVL/13nI=";
   };
 
+  # The extension loader aliases the pi-ai root to a file, so pi-ai's own
+  # subpath imports resolve inside it and extensions that import pi-coding-agent
+  # fail to load. Remove when upstream fixes it.
+  patches = [./extension-pi-ai-subpath-aliases.patch];
+
   postPatch = ''
     cp -r ${finalAttrs.modelData}/dist/providers/data packages/ai/src/providers/
   '';
