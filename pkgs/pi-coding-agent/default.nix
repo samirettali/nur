@@ -77,7 +77,8 @@ buildNpmPackage (finalAttrs: {
                 @earendil-works/pi-durable:packages/durable \
                 @earendil-works/pi-env:packages/env \
                 @earendil-works/pi-codemode:packages/codemode \
-                @earendil-works/pi-mcp:packages/mcp; do
+                @earendil-works/pi-mcp:packages/mcp \
+                @earendil-works/pi-schema:packages/schema; do
         IFS=: read -r pkg src <<< "$ws"
         rm "$nm/$pkg"
         cp -r "$src" "$nm/$pkg"
