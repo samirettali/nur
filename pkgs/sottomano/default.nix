@@ -5,11 +5,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sottomano";
-  version = "0.4.1";
+  version = "0.4.2";
 
   src = fetchurl {
     url = "https://github.com/samirettali/sottomano/releases/download/v${finalAttrs.version}/Sottomano-${finalAttrs.version}.dmg";
-    hash = "sha256-CBGGqEe9h4t64U9fBHruAQ51a+8Mre1Yrk2f/CFHLuY=";
+    hash = "sha256-cpfDh/yDZTLKIk8vPH+J4cUIh909l07CDl3NKlQUwNY=";
   };
 
   strictDeps = true;
