@@ -54,9 +54,10 @@ each bumped package through the flake on `macos-latest` and `ubuntu-24.04-arm`,
 the systems of mbp and andromeda, and records each result as a
 `build (<system>)` commit status on the pull request. A package whose
 `meta.platforms` leaves a system out passes there without a build. A bump that
-passes on both is squash-merged, and one Telegram message lists what the run
-merged; infra stores the bot's token and chat ID as the `TELEGRAM_BOT_TOKEN` and
-`TELEGRAM_CHAT_ID` secrets. A bump that fails anywhere stays open with its red
+passes on both is squash-merged, and one ntfy notification lists what the
+run merged. It goes to a topic on the public ntfy.sh, because a runner cannot
+reach the server on the tailnet; infra stores the topic's name as the
+`NTFY_TOPIC` secret. A bump that fails anywhere stays open with its red
 status.
 
 The updater proposes the same bump on every run until it lands. The branch is

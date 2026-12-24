@@ -264,8 +264,8 @@ jobs:
 
           exit "${failed}"
 
-  # Merges each bump that built on both systems and lists them in one Telegram
-  # message. A bump that failed anywhere stays open with its red status.
+  # Merges each bump that built on both systems and lists them in one ntfy
+  # notification. A bump that failed anywhere stays open with its red status.
   merge:
     needs: [update, build]
     if: ${{ !cancelled() && needs.update.outputs.prs != '' && needs.update.outputs.prs != '[]' }}
@@ -276,8 +276,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PRS: ${{ needs.update.outputs.prs }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           merged=()
 
@@ -309,20 +308,23 @@ jobs:
           if [ "${#merged[@]}" -eq 0 ]; then
             exit 0
           fi
-          if [ -z "${TELEGRAM_BOT_TOKEN}" ] || [ -z "${TELEGRAM_CHAT_ID}" ]; then
-            echo "::warning::TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set; no notification sent."
+          if [ -z "${NTFY_TOPIC}" ]; then
+            echo "::warning::NTFY_TOPIC is not set; no notification sent."
             exit 0
           fi
 
-          text='<b>nur</b>, merged automatically:'
+          text=''
           for number in "${merged[@]}"; do
-            text+=$'\n'$(gh pr view "${number}" --json title,url --jq '"• <a href=\"\(.url)\">\(.title | @html)</a>"')
+            text+=$(gh pr view "${number}" --json title,url --jq '"- [\(.title)](\(.url))"')$'\n'
           done
 
-          # The token goes through stdin so it never sits on a command line.
-          printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "${TELEGRAM_BOT_TOKEN}" |
+          # Low priority: nothing to do, so no sound. The public server, since a
+          # runner cannot reach the tailnet's. The topic's name is what keeps
+          # others out of it, so it goes through stdin and never sits on a
+          # command line.
+          printf 'url = "https://ntfy.sh/%s"\n' "${NTFY_TOPIC}" |
             curl --silent --show-error --fail --output /dev/null --config - \
-              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-              --data-urlencode "text=${text}" \
-              --data-urlencode "parse_mode=HTML" \
-              --data-urlencode 'link_preview_options={"is_disabled":true}'
+              --header 'Title: nur, merged automatically' \
+              --header 'Priority: low' \
+              --header 'Markdown: yes' \
+              --data-binary "${text}"
