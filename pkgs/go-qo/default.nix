@@ -5,13 +5,13 @@
 }:
 buildGoModule rec {
   pname = "go-qo";
-  version = "0.5.3";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "kiki-ki";
     repo = "go-qo";
     rev = "v${version}";
-    hash = "sha256-kIKfX9fanSpBbFW8Aa+eeXXSQjOBZNbEmZYCE3gScw0=";
+    hash = "sha256-HVFNNJGe3M+2Qm5NjmW/d76F3qS7Tjwwe+NWAu2GjLA=";
   };
 
   # Upstream pins the go directive to the newest patch release, which nixpkgs
@@ -21,7 +21,7 @@ buildGoModule rec {
     sed -i -E 's/^go ([0-9]+\.[0-9]+)\.[0-9]+$/go \1/' go.mod
   '';
 
-  vendorHash = "sha256-E/cKAUchbzt1XcZ5jNZRCgSwqPcvSNi+SZEAFJZnkrE=";
+  vendorHash = "sha256-FKMPCEcecSAkt0NRRu/EcP+yhfKl3Afe/+cMVZnIVu8=";
 
   passthru.updateScript = ./update.sh;
 
