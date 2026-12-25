@@ -63,6 +63,7 @@ nix-build -A <name>
 | [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter) | MCP adapter extension for the Pi coding agent |
 | [pi-provider-kimi-code](https://github.com/Leechael/pi-provider-kimi-code) | Kimi Code provider extension for the Pi coding agent |
 | [quartz](https://github.com/jackyzha0/quartz) | A fast, batteries-included static-site generator that transforms Markdown content into fully functional websites |
+| [rex](https://www.superlogical.com/rex) | Terminal and multiplexer for local and remote sessions |
 | [rift](https://github.com/acsandmann/rift) | Tiling window manager for macOS |
 | [sol](https://github.com/ospfranco/sol) | MacOS launcher and command palette |
 | [sottomano](https://github.com/samirettali/sottomano) | macOS launcher driven by one leader key |

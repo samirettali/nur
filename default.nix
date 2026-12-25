@@ -50,4 +50,5 @@ in {
   eqmac = pkgs.callPackage ./pkgs/eqmac {};
   lathe = pkgs.callPackage ./pkgs/lathe {inherit buildGoModule;};
   herdr = pkgs.callPackage ./pkgs/herdr {};
+  rex = pkgs.callPackage ./pkgs/rex {};
 }
