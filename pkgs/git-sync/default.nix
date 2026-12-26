@@ -5,16 +5,16 @@
 }:
 buildGoModule rec {
   pname = "git-sync";
-  version = "0.21.0";
+  version = "0.22.0";
 
   src = fetchFromGitHub {
     owner = "AkashRajpurohit";
     repo = "git-sync";
     rev = "v${version}";
-    hash = "sha256-Nbig7NNzXY2ezVeUflrrltMgfQJYtrRJG9LvIm7jRfo=";
+    hash = "sha256-crT5TeO8lP46oFQFHhSi26V3pJSC17nojzba1ZM3Lck=";
   };
 
-  vendorHash = "sha256-Ed1aSYAVsF8cPc+GrQDlcl4a18qxNAW4ms98SEEn/8g=";
+  vendorHash = "sha256-P3ZOfm+Lbjmwfz5BUFzzxNjR9WPNmwtyjRKU5CncV/M=";
 
   ldflags = [
     "-s"
